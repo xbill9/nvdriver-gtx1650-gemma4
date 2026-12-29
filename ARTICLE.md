@@ -1,16 +1,16 @@
 ---
-title: "A Rust NVIDIA Driver on a GTX 1650 Ti Laptop: Same Gemma 4 Output, 4% Slower"
+title: "An Open-Source Rust GPU Driver in Early Alpha Runs Gemma 4 Within 5% of NVIDIA's"
 published: false
-description: "nvdriver, a clean-room Rust kernel driver for NVIDIA GPUs, against NVIDIA's own 620.73.04 on a 4 GB laptop GPU serving Gemma 4 E2B with llama.cpp."
+description: "nvdriver is an MIT-licensed Rust kernel driver for NVIDIA GPUs. In early alpha it serves Gemma 4 E2B on a 4 GB laptop GPU at 96% of the speed of NVIDIA's production driver."
 tags: gemma, nvidia, rust, llamacpp
 cover_image: https://raw.githubusercontent.com/xbill9/nvdriver-gtx1650-gemma4/main/devto-cover.d7c1b195.jpg
 ---
 
-nvdriver (`nvidia_rs.ko`) is a clean-room, open-source Linux kernel driver for NVIDIA GPUs, written in Rust. It takes the place of NVIDIA's kernel module and runs NVIDIA's own unmodified libraries on top.
+An open-source GPU driver written in Rust, still in early alpha, already serves Gemma 4 at 96% of the speed of NVIDIA's production driver, with identical output.
 
-This article compares it with NVIDIA's 620.73.04 driver on a laptop with a 4 GB GTX 1650 Ti, serving Gemma 4 E2B with llama.cpp. Both drivers ran on the same Linux kernel, with the same llama.cpp binaries and the same model files.
+The driver is nvdriver (`nvidia_rs.ko`), a clean-room, MIT-licensed Linux kernel driver for NVIDIA GPUs. Its GitHub repository was created on 2026-11-27, 25 days before the first of these tests, and the newest release is v0.4.0. All of the driver's source is public. It loads NVIDIA's GPU firmware and runs NVIDIA's own unmodified CUDA libraries on top.
 
-The text came out identical. Prompt reading ran at the same speed. Generation was about 4% slower on nvdriver, and the GPU drew about 5 W less while doing it.
+This article compares it with NVIDIA 620.73.04 on a laptop with a 4 GB GTX 1650 Ti, using the same kernel, the same llama.cpp binaries and the same Gemma 4 E2B files. Prompt reading is level. Generation is about 4% behind, and the likely cause is a power limit about 5 W lower, so there is a clear place to improve.
 
 The raw logs and test scripts are here:
 
@@ -141,16 +141,23 @@ As of 2026-12-28 the newest NVIDIA source tag, 621.73.07, uses none of the new n
 
 #### So, Which One?
 
-For serving Gemma 4 on this laptop, NVIDIA's driver is the better choice: the same output, about 4% faster, and no launcher. nvdriver is a working second driver that can be tried for one boot and removed with a reboot.
+For daily use on this laptop, NVIDIA's driver is the choice today: it is about 4% faster and needs no launcher.
+
+nvdriver is the one to watch and to contribute to. It is an early alpha that already matches the production driver's output and prompt speed on this GPU, and it can be tried for one boot and removed with a reboot. The room for improvement measured here is:
+
+- the 35 W power cap, against 39 W drawn on NVIDIA's driver
+- newer GPU firmware, since this GPU runs on 580.178.04
+- CUDA programs that start without the launcher
 
 ---
 
 #### Summary
 
-The goal of this article was to test a Rust GPU driver against NVIDIA's own on a laptop GPU. The key to the comparison was running both on one kernel with the same binaries and hashing the output. The results were:
+The goal of this article was to see how close an early alpha, open-source Rust GPU driver is to NVIDIA's production driver on a laptop GPU. The key to the comparison was running both on one kernel with the same binaries and hashing the output. The results were:
 
 - 🟢 Output was identical on both drivers in all 15 tuned server runs.
 - 🟢 Prompt reading was level, within 1%.
+- 🟢 nvdriver is open source under the MIT license, and it reached this in early alpha.
 - ⚠️ Generation was 4.4% slower with the drafter and 4.1% slower without it.
 - ⚠️ The GPU ran at 34 W instead of 39 W, which is the likely cause.
 - ❌ NVIDIA 620.73.04 does not build on the 7.5 merge window kernel.
