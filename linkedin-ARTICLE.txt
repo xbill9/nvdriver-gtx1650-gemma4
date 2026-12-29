@@ -1,0 +1,15 @@
+An Open-Source Rust GPU Driver in Early Alpha Runs Gemma 4 Within 5% of NVIDIA's
+
+nvdriver is an MIT-licensed Rust kernel driver for NVIDIA GPUs. In early alpha it serves Gemma 4 E2B on a 4 GB laptop GPU at 96% of the speed of NVIDIA's production driver.
+
+What is in it:
+
+- 🟢 Output was identical on both drivers in all 15 tuned server runs.
+- 🟢 Prompt reading was level, within 1%.
+- 🟢 nvdriver is open source under the MIT license, and it reached this in early alpha.
+- ⚠️ Generation was 4.4% slower with the drafter and 4.1% slower without it.
+
+dev.to (Google Developer Experts): https://dev.to/gde/an-open-source-rust-gpu-driver-in-early-alpha-runs-gemma-4-within-5-of-nvidias-2e74
+Medium: https://medium.com/@xbill999/an-open-source-rust-gpu-driver-in-early-alpha-runs-gemma-4-within-5-of-nvidias-06f73db31443
+Substack: https://xbill9.substack.com/p/an-open-source-rust-gpu-driver-in
+GitHub: https://github.com/xbill9/nvdriver-gtx1650-gemma4

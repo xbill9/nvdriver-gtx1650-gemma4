@@ -1,0 +1,7 @@
+devto-gde = https://dev.to/gde/an-open-source-rust-gpu-driver-in-early-alpha-runs-gemma-4-within-5-of-nvidias-2e74
+medium = https://medium.com/@xbill999/an-open-source-rust-gpu-driver-in-early-alpha-runs-gemma-4-within-5-of-nvidias-06f73db31443
+builder = SKIP
+substack = https://xbill9.substack.com/p/an-open-source-rust-gpu-driver-in
+linkedin-article = https://www.linkedin.com/pulse/open-source-rust-gpu-driver-early-alpha-runs-gemma-4-within-mclean-tkrec/
+repo = https://github.com/xbill9/nvdriver-gtx1650-gemma4
+linkedin = https://www.linkedin.com/feed/update/urn:li:activity:7543690010978430976/
