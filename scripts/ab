@@ -1,0 +1,11 @@
+#!/bin/bash
+# ab <label> <module.ko>: load a driver build, then smoke, memtest, 3x generation, long prompt, with power/clock/temperature sampling.
+cd "$(dirname "$(readlink -f "$0")")" || exit 1; x(){ sudo dmesg | grep -ciE 'Xid|BUG:|Oops|MMU fault'; }; x0=$(x)
+sync; KO=$2 ./nv load || exit 1; ./nv run $PWD/smoke | tail -1; for h in /sys/class/hwmon/hwmon*; do [ "$(cat $h/name)" = nvdriver ] && H=$h; done
+sudo dmesg | grep -E 'TGP' | tail -3 | cut -c1-200
+setsid nohup ./serve-gemma-fast > results/last-server.log 2>&1 < /dev/null &
+for i in $(seq 80); do curl -sf -m 1 localhost:8080/health >/dev/null && break; sleep .5; done
+s(){ while :; do t=$(($(cat $H/temp1_input)/1000)); [ $t -ge 83 ] && pkill -x llama-server; echo "$(cat $H/gpc_clock_mhz) $(($(cat $H/power1_average)/100000)) $t"; sleep .4; done; }
+s > .s & S=$!; for i in 1 2 3; do python3 bench-server.py | tail -1 | sed "s/^/$1 /"; done; kill $S
+awk '$2>200{n++;c+=$1;p+=$2;if($3>m)m=$3} END{printf "under load: mean %.0f MHz, mean %.1f W, max %d C (%d samples)\n",c/n,p/n/10,m,n}' .s
+python3 longprompt.py | tail -1 | sed "s/^/$1 /"; echo "$1 cap $(($(cat $H/power1_cap)/1000000)) W, new faults $(($(x)-x0))"; ./nv run $PWD/memtest 4 | tail -1

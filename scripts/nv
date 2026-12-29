@@ -1,0 +1,7 @@
+#!/bin/bash
+# nv load [module options] | nv unload | nv run <command>   (nvdriver test helper)
+cd "$(dirname "$(readlink -f "$0")")" || exit 1; BDF=0000:01:00.0; a=$1; shift
+unload(){ [ -d /sys/module/nvidia_rs ] || return 0; pkill -x llama-server; sleep 1; [ -e /sys/bus/pci/devices/$BDF/driver ] && echo $BDF | sudo timeout 40 tee /sys/bus/pci/drivers/nvidia_rs/unbind >/dev/null; sudo timeout 20 rmmod nvidia_rs; }
+guard(){ grep -q "^nvidia " /proc/modules && { echo 'stock driver is loaded: ./st unload first'; return 1; }; sudo mkdir -p /run/modprobe.d; for m in nvidia nvidia-uvm nvidia-modeset nvidia-drm; do echo "install $m /bin/false"; done | sudo tee /run/modprobe.d/nvguard.conf >/dev/null; }
+case $a in load) guard && unload && sudo timeout 40 insmod "${KO:-src/kernel-open/nvidia_rs.ko}" pci_target=$BDF runtime_engines=1 "$@";; unload) unload;;
+run) sudo python3 src/tools/rmapi_namespace_launcher.py --gpu-node 0=/dev/nvidia-rs-rmapi-gpu0 --bdf 0=$BDF -- "$@" 2>&1 | grep -vE '^ *[0-9]+\. |^ +(mount|/tmp|bind)|^Mode:|^Staging';; esac

@@ -1,0 +1,14 @@
+1 TOTAL 768 tok, 95.66 t/s, drafts accepted 370/491 = 75.4% text 9efb449f | prompt 5898 tok in 6.9s = 859 t/s, answer 'COBALT-4417' | PASS memtest 0 errors, copy 140.0 GB/s | PASS 33554432 elements, 0 wrong, 50 kernels in 312.0 ms
+2 TOTAL 768 tok, 95.87 t/s, drafts accepted 370/491 = 75.4% text 9efb449f | prompt 5898 tok in 6.8s = 862 t/s, answer 'COBALT-4417' | PASS memtest 0 errors, copy 140.0 GB/s | PASS 33554432 elements, 0 wrong, 50 kernels in 310.7 ms
+3 TOTAL 768 tok, 95.32 t/s, drafts accepted 370/491 = 75.4% text 9efb449f | prompt 5898 tok in 6.9s = 860 t/s, answer 'COBALT-4417' | PASS memtest 0 errors, copy 140.0 GB/s | PASS 33554432 elements, 0 wrong, 50 kernels in 310.6 ms
+4 TOTAL 768 tok, 96.22 t/s, drafts accepted 370/491 = 75.4% text 9efb449f | prompt 5898 tok in 6.8s = 862 t/s, answer 'COBALT-4417' | PASS memtest 0 errors, copy 140.0 GB/s | PASS 33554432 elements, 0 wrong, 50 kernels in 310.6 ms
+5 TOTAL 768 tok, 95.90 t/s, drafts accepted 370/491 = 75.4% text 9efb449f | prompt 5898 tok in 6.8s = 862 t/s, answer 'COBALT-4417' | PASS memtest 0 errors, copy 140.0 GB/s | PASS 33554432 elements, 0 wrong, 50 kernels in 311.5 ms
+6 TOTAL 768 tok, 96.04 t/s, drafts accepted 370/491 = 75.4% text 9efb449f | prompt 5898 tok in 6.8s = 861 t/s, answer 'COBALT-4417' | PASS memtest 0 errors, copy 139.9 GB/s | PASS 33554432 elements, 0 wrong, 50 kernels in 310.9 ms
+7 TOTAL 768 tok, 96.03 t/s, drafts accepted 370/491 = 75.4% text 9efb449f | prompt 5898 tok in 6.8s = 862 t/s, answer 'COBALT-4417' | PASS memtest 0 errors, copy 140.0 GB/s | PASS 33554432 elements, 0 wrong, 50 kernels in 310.0 ms
+8 TOTAL 768 tok, 96.06 t/s, drafts accepted 370/491 = 75.4% text 9efb449f | prompt 5898 tok in 6.9s = 860 t/s, answer 'COBALT-4417' | PASS memtest 0 errors, copy 140.0 GB/s | PASS 33554432 elements, 0 wrong, 50 kernels in 310.3 ms
+9 TOTAL 768 tok, 96.08 t/s, drafts accepted 370/491 = 75.4% text 9efb449f | prompt 5898 tok in 6.8s = 862 t/s, answer 'COBALT-4417' | PASS memtest 0 errors, copy 140.0 GB/s | PASS 33554432 elements, 0 wrong, 50 kernels in 311.1 ms
+10 TOTAL 768 tok, 95.89 t/s, drafts accepted 370/491 = 75.4% text 9efb449f | prompt 5898 tok in 6.8s = 862 t/s, answer 'COBALT-4417' | PASS memtest 0 errors, copy 140.0 GB/s | PASS 33554432 elements, 0 wrong, 50 kernels in 310.5 ms
+11 TOTAL 768 tok, 95.89 t/s, drafts accepted 370/491 = 75.4% text 9efb449f | prompt 5898 tok in 6.8s = 861 t/s, answer 'COBALT-4417' | PASS memtest 0 errors, copy 139.9 GB/s | PASS 33554432 elements, 0 wrong, 50 kernels in 311.3 ms
+12 TOTAL 768 tok, 95.92 t/s, drafts accepted 370/491 = 75.4% text 9efb449f | prompt 5898 tok in 6.9s = 860 t/s, answer 'COBALT-4417' | PASS memtest 0 errors, copy 139.9 GB/s | PASS 33554432 elements, 0 wrong, 50 kernels in 311.1 ms
+SOAK PASS +90, 12 rounds in 300 s
+offset back to 0

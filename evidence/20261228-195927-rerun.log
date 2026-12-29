@@ -1,0 +1,25 @@
+Mon Dec 28 07:59:27 PM EST 2026
+7.4.0-rc7-yoga-ai-rust+
+d1027de
+llama.cpp 6d8a8886
+PASS 33554432 elements, 0 wrong, 50 kernels in 386.7 ms
+[  840.574591] nvidia_rs 0000:01:00.0: ga10x: pmgr: CONFIGURE_TGP_MODE (enable, status) 1 56 0 0
+[  840.574592] nvidia_rs 0000:01:00.0: nvidia_rs: SBIOS PSHARESTATUS 0x500001: configurable TGP on, offset 5000 mW (-95)
+nvdriver TOTAL 768 tok, 97.23 t/s, drafts accepted 370/491 = 75.4% text 9efb449f
+nvdriver TOTAL 768 tok, 96.40 t/s, drafts accepted 370/491 = 75.4% text 9efb449f
+nvdriver TOTAL 768 tok, 95.98 t/s, drafts accepted 370/491 = 75.4% text 9efb449f
+under load: mean 1594 MHz, mean 34.4 W, max 51 C (77 samples)
+nvdriver prompt 5898 tok in 7.1s = 834 t/s, answer 'COBALT-4417'
+nvdriver cap 35 W, new faults 0
+PASS memtest 0 errors, copy 140.1 GB/s
+launch+wait 6.06 us, batched launch 2.03 us, read 4B 5.82 us, write 4KB 6.18 us, read 1MB 86.4 us
+launch+wait 5.67 us, batched launch 1.74 us, read 4B 5.68 us, write 4KB 5.99 us, read 1MB 86.2 us
+launch+wait 5.66 us, batched launch 1.73 us, read 4B 5.66 us, write 4KB 5.97 us, read 1MB 86.2 us
+## /home/xbill/llama.cpp/build
+| gemma4 E2B Q4_0                |   2.43 GiB |     4.63 B | CUDA       |  99 |   1 |           pp512 |        360.67 ± 0.64 |
+| gemma4 E2B Q4_0                |   2.43 GiB |     4.63 B | CUDA       |  99 |   1 |          pp2048 |        332.59 ± 0.10 |
+| gemma4 E2B Q4_0                |   2.43 GiB |     4.63 B | CUDA       |  99 |   1 |            tg64 |         79.38 ± 0.04 |
+## /home/xbill/nvdriver-test/llama-build-mmq
+| gemma4 E2B Q4_0                |   2.43 GiB |     4.63 B | CUDA       |  99 |   1 |           pp512 |       1062.40 ± 2.66 |
+| gemma4 E2B Q4_0                |   2.43 GiB |     4.63 B | CUDA       |  99 |   1 |          pp2048 |        971.59 ± 0.24 |
+| gemma4 E2B Q4_0                |   2.43 GiB |     4.63 B | CUDA       |  99 |   1 |            tg64 |         78.41 ± 0.04 |

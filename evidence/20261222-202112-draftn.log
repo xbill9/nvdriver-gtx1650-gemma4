@@ -1,0 +1,8 @@
+n=1 temp0: TOTAL 768 tok, 88.74 t/s, drafts accepted 294/469 = 62.7%
+n=1 temp1: TOTAL 768 tok, 86.06 t/s, drafts accepted 283/480 = 59.0%
+n=2 temp0: TOTAL 768 tok, 83.12 t/s, drafts accepted 387/751 = 51.5%
+n=2 temp1: TOTAL 768 tok, 77.66 t/s, drafts accepted 361/805 = 44.8%
+n=3 temp0: TOTAL 768 tok, 75.57 t/s, drafts accepted 418/1032 = 40.5%
+n=3 temp1: TOTAL 768 tok, 71.39 t/s, drafts accepted 399/1092 = 36.5%
+n=4 temp0: TOTAL 768 tok, 71.83 t/s, drafts accepted 434/1308 = 33.2%
+n=4 temp1: TOTAL 756 tok, 68.27 t/s, drafts accepted 411/1360 = 30.2%

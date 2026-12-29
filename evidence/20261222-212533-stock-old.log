@@ -1,0 +1,12 @@
+old build, original settings: TOTAL 768 tok, 95.77 t/s, drafts accepted 294/469 = 62.7% text baacd719 | prompt 5898 tok in 20.7s = 285 t/s, answer 'COBALT-4417'
+old build, original settings: TOTAL 768 tok, 94.90 t/s, drafts accepted 294/469 = 62.7% text baacd719 | prompt 5898 tok in 20.7s = 285 t/s, answer 'COBALT-4417'
+## /home/xbill/llama.cpp/build
+           pp512 |        357.49 ± 1.05 |
+          pp2048 |        329.98 ± 0.14 |
+            tg64 |         81.41 ± 0.13 |
+## /home/xbill/nvdriver-test/llama-build-mmq
+           pp512 |       1052.38 ± 4.02 |
+          pp2048 |        963.85 ± 0.42 |
+            tg64 |         80.42 ± 0.06 |
+P0, 1860 MHz, 5000 MHz, 58.12, 17.43 W
+Package id 0:  +81.0°C  (high = +100.0°C, crit = +100.0°C)

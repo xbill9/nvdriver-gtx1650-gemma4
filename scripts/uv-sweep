@@ -1,0 +1,16 @@
+#!/bin/bash
+# uv-sweep <offset>:<max clock, 0 = none> ... : core offset plus clock ceiling, on stock or nvdriver. Needs the server running. Always restores defaults.
+cd "$(dirname "$(readlink -f "$0")")" || exit 1
+if [ -d /sys/module/nvidia_rs ]; then D=nvdriver; P=/sys/module/nvidia_rs/parameters
+ L="sudo python3 src/tools/rmapi_namespace_launcher.py --gpu-node 0=/dev/nvidia-rs-rmapi-gpu0 --bdf 0=0000:01:00.0 --"
+ set_(){ echo $2 | sudo tee $P/gpc_clk_max_mhz >/dev/null; echo $1 | sudo tee $P/gpc_clk_offset_mhz >/dev/null; }
+else D=stock; L=; set_(){ if [ $2 = 0 ]; then sudo nvidia-smi -rgc >/dev/null; else sudo nvidia-smi -lgc 300,$2 >/dev/null; fi; sudo python3 nvml-offset.py set $1 >/dev/null; }; fi
+reset_(){ set_ 0 0; echo "restored: offset 0, no ceiling"; }; trap reset_ EXIT
+x(){ sudo dmesg | grep -ciE 'Xid|BUG:|Oops|MMU fault'; }; x0=$(x); ref=
+clk(){ $L nvidia-smi --query-gpu=clocks.sm,power.draw --format=csv,noheader,nounits 2>/dev/null | tail -1; }
+for s; do o=${s%:*} c=${s#*:}; sync; set_ $o $c; sleep 1
+ python3 bench-server.py > .b 2>&1 & w=$!; sleep 4; g=$(clk); wait $w; b=$(tail -1 .b); python3 longprompt.py > .l 2>&1 & w=$!; sleep 3; p=$(clk); wait $w; l=$(tail -1 .l)
+ k=$(timeout 40 $L $PWD/smoke 2>&1 | tail -1); m=$(timeout 40 $L $PWD/memtest 4 2>&1 | tail -1)
+ echo "$D +$o cap $c | gen $(grep -oE '[0-9.]+ t/s' <<<"$b") @ $g W | prompt $(grep -oE '[0-9]+ t/s' <<<"$l") @ $p W | cuda $(grep -oE '[0-9.]+ ms' <<<"$k") | ${b##* }"
+ h=${b##* }; ref=${ref:-$h}; [[ $b == TOTAL* && $h == "$ref" && $l == *COBALT-4417* && $k == PASS* && $m == PASS* && $(x) == "$x0" ]] || { echo "STOP: check failed at +$o:$c"; tail -2 .b | cut -c1-150; exit 1; }
+done

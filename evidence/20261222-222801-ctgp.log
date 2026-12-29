@@ -1,0 +1,20 @@
+PASS 33554432 elements, 0 wrong, 50 kernels in 349.2 ms
+[  439.487308] nvidia_rs 0000:01:00.0: ga10x: pmgr: CONFIGURE_TGP_MODE (enable, status) 1 56 0 0
+[  439.487310] nvidia_rs 0000:01:00.0: nvidia_rs: SBIOS PSHARESTATUS 0x500001: configurable TGP on (-95)
+patched TOTAL 768 tok, 96.39 t/s, drafts accepted 370/491 = 75.4% text 9efb449f
+patched TOTAL 768 tok, 95.94 t/s, drafts accepted 370/491 = 75.4% text 9efb449f
+patched TOTAL 768 tok, 95.54 t/s, drafts accepted 370/491 = 75.4% text 9efb449f
+under load: mean 1573 MHz, mean 34.5 W, max 54 C (77 samples)
+patched prompt 5898 tok in 7.1s = 829 t/s, answer 'COBALT-4417'
+patched cap 35 W, new faults 0
+PASS memtest 0 errors, copy 140.2 GB/s
+PASS 33554432 elements, 0 wrong, 50 kernels in 352.4 ms
+[  439.487308] nvidia_rs 0000:01:00.0: ga10x: pmgr: CONFIGURE_TGP_MODE (enable, status) 1 56 0 0
+[  439.487310] nvidia_rs 0000:01:00.0: nvidia_rs: SBIOS PSHARESTATUS 0x500001: configurable TGP on (-95)
+original TOTAL 768 tok, 95.71 t/s, drafts accepted 370/491 = 75.4% text 9efb449f
+original TOTAL 768 tok, 95.44 t/s, drafts accepted 370/491 = 75.4% text 9efb449f
+original TOTAL 768 tok, 95.36 t/s, drafts accepted 370/491 = 75.4% text 9efb449f
+under load: mean 1562 MHz, mean 34.3 W, max 55 C (78 samples)
+original prompt 5898 tok in 7.1s = 834 t/s, answer 'COBALT-4417'
+original cap 35 W, new faults 0
+PASS memtest 0 errors, copy 140.3 GB/s

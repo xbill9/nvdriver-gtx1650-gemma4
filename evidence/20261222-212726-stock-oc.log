@@ -1,0 +1,11 @@
+stock +0: TOTAL 768 tok, 100.18 t/s, drafts accepted 370/491 = 75.4% text 9efb449f | prompt 5898 tok in 7.1s = 828 t/s
+set 90 Success
+offset 90 Success
+stock +90: TOTAL 768 tok, 102.60 t/s, drafts accepted 370/491 = 75.4% text 9efb449f | prompt 5898 tok in 6.8s = 866 t/s
+stock +90: TOTAL 768 tok, 102.38 t/s, drafts accepted 370/491 = 75.4% text 9efb449f | prompt 5898 tok in 6.8s = 866 t/s
+PASS 33554432 elements, 0 wrong, 50 kernels in 291.2 ms
+PASS 33554432 elements, 0 wrong, 50 kernels in 343.4 ms
+set 0 Success
+stock +0: TOTAL 768 tok, 99.70 t/s, drafts accepted 370/491 = 75.4% text 9efb449f | prompt 5898 tok in 7.1s = 828 t/s
+stock +0, background load: TOTAL 768 tok, 99.49 t/s, drafts accepted 370/491 = 75.4% text 9efb449f | prompt 5898 tok in 7.1s = 828 t/s
+stock +0, background load: TOTAL 768 tok, 99.57 t/s, drafts accepted 370/491 = 75.4% text 9efb449f | prompt 5898 tok in 7.1s = 829 t/s

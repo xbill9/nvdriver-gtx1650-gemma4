@@ -1,0 +1,8 @@
+launch+wait 6.11 us, batched launch 2.03 us, read 4B 6.02 us, write 4KB 6.32 us, read 1MB 85.8 us
+launch+wait 5.63 us, batched launch 1.70 us, read 4B 5.66 us, write 4KB 5.90 us, read 1MB 86.0 us
+launch+wait 5.29 us, batched launch 1.47 us, read 4B 5.48 us, write 4KB 5.77 us, read 1MB 85.8 us
+PASS 33554432 elements, 0 wrong, 50 kernels in 317.9 ms
+PASS 33554432 elements, 0 wrong, 50 kernels in 391.5 ms
+PASS 33554432 elements, 0 wrong, 50 kernels in 393.2 ms
+TOTAL 768 tok, 95.80 t/s, drafts accepted 370/491 = 75.4% text 9efb449f
+TOTAL 768 tok, 95.50 t/s, drafts accepted 370/491 = 75.4% text 9efb449f

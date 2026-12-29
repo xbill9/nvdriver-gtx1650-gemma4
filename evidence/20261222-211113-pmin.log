@@ -1,0 +1,5 @@
+n=1 : TOTAL 768 tok, 90.34 t/s, drafts accepted 295/467 = 63.2% text 10d1c0aa || t1  88.45 t/s || prompt 5898 tok in 7.2s = 824 t/s
+n=2 --spec-draft-p-min 0.6: TOTAL 768 tok, 88.95 t/s, drafts accepted 352/512 = 68.8% text 19579366 || t1  87.88 t/s || prompt 5898 tok in 7.2s = 824 t/s
+n=3 --spec-draft-p-min 0.7: TOTAL 768 tok, 90.28 t/s, drafts accepted 371/516 = 71.9% text 293899b6 || t1  89.79 t/s || prompt 5898 tok in 7.2s = 824 t/s
+n=4 --spec-draft-p-min 0.8: TOTAL 768 tok, 92.34 t/s, drafts accepted 370/491 = 75.4% text 9efb449f || t1  90.33 t/s || prompt 5898 tok in 7.2s = 824 t/s
+n=1 -ub 1024: TOTAL 768 tok, 90.08 t/s, drafts accepted 295/467 = 63.2% text 10d1c0aa || t1  88.33 t/s || prompt 5898 tok in 7.2s = 819 t/s

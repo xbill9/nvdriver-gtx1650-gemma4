@@ -1,0 +1,9 @@
+#!/bin/bash
+# The same Gemma + CUDA checks on the stock driver after a normal boot. Log: results/
+cd "$(dirname "$(readlink -f "$0")")" || exit 1
+grep -q '^nvidia ' /proc/modules || { echo "stock NVIDIA driver not loaded; reboot normally first" >&2; exit 1; }
+pgrep -x llama-server >/dev/null && { echo "a llama-server is already running; stop it first" >&2; exit 1; }
+c=$(sed -n 's#^  \(/home/xbill/nvdriver-test/llama-build-mmq.*\)#\1#p' serve-gemma-fast; sed -n '/^  --host/,$p' serve-gemma-fast); M=/home/xbill/models
+eval "${c//\\$'\n'/ }" > results/last-server.log 2>&1 & p=$!; trap 'kill $p' EXIT
+for i in $(seq 120); do curl -sf -m 1 localhost:8080/health >/dev/null && break; sleep .5; done
+{ uname -r; head -1 /proc/driver/nvidia/version; for i in 1 2 3; do python3 bench-server.py | tail -1; python3 longprompt.py; done; for i in 1 2 3 4 5; do ./smoke | tail -1; done; } 2>&1 | tee "results/$(date +%Y%m%d-%H%M%S)-stock.log"

@@ -1,0 +1,13 @@
+7.4.0-rc7-yoga-ai-rust+
+NVRM version: NVIDIA UNIX Open Kernel Module for x86_64  620.73.04  Release Build  (dvs-builder@U22-I3-C08-04-1)  Sat Nov 14 00:32:02 UTC 2026
+TOTAL 768 tok, 103.12 t/s, drafts accepted 370/491 = 75.4% text 9efb449f
+prompt 5898 tok in 7.0s = 839 t/s, answer 'COBALT-4417'
+TOTAL 768 tok, 100.54 t/s, drafts accepted 370/491 = 75.4% text 9efb449f
+prompt 5898 tok in 7.1s = 829 t/s, answer 'COBALT-4417'
+TOTAL 768 tok, 100.06 t/s, drafts accepted 370/491 = 75.4% text 9efb449f
+prompt 5898 tok in 7.1s = 828 t/s, answer 'COBALT-4417'
+PASS 33554432 elements, 0 wrong, 50 kernels in 300.7 ms
+PASS 33554432 elements, 0 wrong, 50 kernels in 377.8 ms
+PASS 33554432 elements, 0 wrong, 50 kernels in 348.6 ms
+PASS 33554432 elements, 0 wrong, 50 kernels in 365.4 ms
+PASS 33554432 elements, 0 wrong, 50 kernels in 390.9 ms

@@ -1,0 +1,14 @@
+tuned server, tok/s: stock median 100.1 (range 99.7-103.1, 6 runs), nvdriver median 95.7 (range 92.3-97.2, 9 runs), nvdriver/stock 0.956 = -4.4%
+llama-bench default build pp512: stock median 357.5 (range 357.5-357.5, 1 runs), nvdriver median 358.6 (range 355.2-360.7, 3 runs), nvdriver/stock 1.003 = +0.3%
+llama-bench default build pp2048: stock median 330.0 (range 330.0-330.0, 1 runs), nvdriver median 330.8 (range 328.2-332.6, 3 runs), nvdriver/stock 1.002 = +0.2%
+llama-bench default build tg64: stock median 81.4 (range 81.4-81.4, 1 runs), nvdriver median 78.0 (range 77.3-79.4, 3 runs), nvdriver/stock 0.958 = -4.2%
+llama-bench FORCE_MMQ build pp512: stock median 1052.4 (range 1052.4-1052.4, 1 runs), nvdriver median 1055.2 (range 1052.5-1062.4, 3 runs), nvdriver/stock 1.003 = +0.3%
+llama-bench FORCE_MMQ build pp2048: stock median 963.9 (range 963.9-963.9, 1 runs), nvdriver median 966.1 (range 959.9-971.6, 3 runs), nvdriver/stock 1.002 = +0.2%
+llama-bench FORCE_MMQ build tg64: stock median 80.4 (range 80.4-80.4, 1 runs), nvdriver median 77.1 (range 76.9-78.4, 3 runs), nvdriver/stock 0.959 = -4.1%
+server, starting settings, tok/s: stock median 95.3 (range 94.9-95.8, 2 runs), nvdriver median 88.1 (range 87.6-88.7, 4 runs), nvdriver/stock 0.924 = -7.6%
+5898-token prompt, tok/s: stock median 828.0 (range 828.0-839.0, 5 runs), nvdriver median 834.0 (range 834.0-834.0, 2 runs), nvdriver/stock 1.007 = +0.7%
+tuned/starting settings on nvdriver: 1.09x, on stock: 1.05x
+FORCE_MMQ on nvdriver, pp512: 356.9 tok/s to 1053.8 tok/s, 2.95x
+--backend-sampling: 86.9 to 90.6 tok/s, 1.04x
+generation: stock 1665 MHz at 39.2 W, nvdriver 1562 MHz at 34.3 W; clock ratio 0.938, power 4.9 W lower
+generation: stock 1665 MHz at 39.2 W, nvdriver 1594 MHz at 34.4 W; clock ratio 0.957, power 4.8 W lower

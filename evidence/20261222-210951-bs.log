@@ -1,0 +1,6 @@
+base temp0: TOTAL 768 tok, 87.04 t/s, drafts accepted 295/467 = 63.2% text 10d1c0aa
+base temp1: TOTAL 768 tok, 85.26 t/s, drafts accepted 286/477 = 60.0% text 64dc2315
+backend-sampling temp0: TOTAL 768 tok, 90.64 t/s, drafts accepted 295/467 = 63.2% text 10d1c0aa
+backend-sampling temp1: TOTAL 768 tok, 88.60 t/s, drafts accepted 286/477 = 60.0% text 64dc2315
+base-again temp0: TOTAL 768 tok, 86.73 t/s, drafts accepted 295/467 = 63.2% text 10d1c0aa
+base-again temp1: TOTAL 768 tok, 84.86 t/s, drafts accepted 286/477 = 60.0% text 64dc2315

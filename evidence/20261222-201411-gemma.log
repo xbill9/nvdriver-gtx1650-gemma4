@@ -1,0 +1,10 @@
+nvidia_rs, drafter on
+256 tok 95.15 t/s, drafted 144 accepted 110 | 'Here is a Python function that parses an ISO 8601 date string without using any external libraries, followed b'
+256 tok 86.16 t/s, drafted 161 accepted 94 | 'The communication between a GPU driver and the hardware is a complex, multi-layered process that bridges the g'
+256 tok 83.91 t/s, drafted 164 accepted 90 | 'The capital of Australia is **Canberra**.\n\nHere are ten landmarks in Canberra, with one sentence each:\n\n1. **P'
+TOTAL 768 tok, 88.50 t/s, drafts accepted 294/469 = 62.7%
+nvidia_rs, drafter off
+256 tok 74.82 t/s, drafted 0 accepted 0 | 'Here is a Python function that parses an ISO 8601 date string without using any external libraries, followed b'
+256 tok 74.78 t/s, drafted 0 accepted 0 | 'The communication between a GPU driver and the hardware is a complex, multi-layered process that bridges the g'
+254 tok 74.92 t/s, drafted 0 accepted 0 | 'The capital of Australia is **Canberra**.\n\nHere are ten landmarks in Canberra, with one sentence each:\n\n1. **P'
+TOTAL 766 tok, 75.13 t/s, drafts accepted 0/0

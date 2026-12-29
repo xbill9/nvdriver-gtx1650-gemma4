@@ -1,0 +1,4 @@
++0 (reads 0): PASS memtest 0 errors, copy 141.0 GB/s | 1560/5000 MHz 55C 34W | TOTAL 768 tok, 87.71 t/s, drafts accepted 294/469 = 62.7% text baacd719
++500 (reads 500): PASS memtest 0 errors, copy 140.4 GB/s | 1545/5000 MHz 58C 35W | TOTAL 768 tok, 87.28 t/s, drafts accepted 294/469 = 62.7% text baacd719
++1000 (reads 1000): PASS memtest 0 errors, copy 140.5 GB/s | 1530/5000 MHz 59C 34W | TOTAL 768 tok, 87.22 t/s, drafts accepted 294/469 = 62.7% text baacd719
+offset back to 0

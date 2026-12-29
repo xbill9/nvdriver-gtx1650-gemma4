@@ -1,0 +1,9 @@
+stock +0 cap 0 | gen 100.04 t/s @ 1665, 39.19 W | prompt 832 t/s @ 1875, 27.08 W | cuda 299.9 ms | 9efb449f
+stock +90 cap 0 | gen 101.91 t/s @ 1770, 38.94 W | prompt 866 t/s @ 1965, 28.04 W | cuda 290.8 ms | 9efb449f
+stock +120 cap 1700 | gen 100.11 t/s @ 1695, 37.78 W | prompt 758 t/s @ 1695, 20.48 W | cuda 293.0 ms | 9efb449f
+stock +160 cap 1700 | gen 99.94 t/s @ 1695, 36.83 W | prompt 758 t/s @ 1695, 20.21 W | cuda 293.3 ms | 9efb449f
+stock +200 cap 1700 | gen  @ 1035, 11.83 W | prompt  @ 360, 4.43 W | cuda 376.3 ms | response
+STOP: check failed at +200:1700
+                             " response")
+http.client.RemoteDisconnected: Remote end closed connection without response
+restored: offset 0, no ceiling

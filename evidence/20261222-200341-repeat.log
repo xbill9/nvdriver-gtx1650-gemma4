@@ -1,0 +1,27 @@
+7.4.0-rc7-yoga-ai-rust+
+nvidia_rs
+32. [skipped] note: /dev/nvidia-modeset is not presented: /dev/nvidia-rs-modeset does not exist. libcuda's Vulkan path opens /dev/nvidia-modeset (stock `vulkaninfo --summary` issues 142 ioctls on it, #172); without it vkEnumeratePhysicalDevices is expected to fail (ERROR_INITIALIZATION_FAILED).
+PASS 33554432 elements, 0 wrong, 50 kernels in 360.1 ms
+32. [skipped] note: /dev/nvidia-modeset is not presented: /dev/nvidia-rs-modeset does not exist. libcuda's Vulkan path opens /dev/nvidia-modeset (stock `vulkaninfo --summary` issues 142 ioctls on it, #172); without it vkEnumeratePhysicalDevices is expected to fail (ERROR_INITIALIZATION_FAILED).
+PASS 33554432 elements, 0 wrong, 50 kernels in 380.3 ms
+32. [skipped] note: /dev/nvidia-modeset is not presented: /dev/nvidia-rs-modeset does not exist. libcuda's Vulkan path opens /dev/nvidia-modeset (stock `vulkaninfo --summary` issues 142 ioctls on it, #172); without it vkEnumeratePhysicalDevices is expected to fail (ERROR_INITIALIZATION_FAILED).
+PASS 33554432 elements, 0 wrong, 50 kernels in 402.4 ms
+32. [skipped] note: /dev/nvidia-modeset is not presented: /dev/nvidia-rs-modeset does not exist. libcuda's Vulkan path opens /dev/nvidia-modeset (stock `vulkaninfo --summary` issues 142 ioctls on it, #172); without it vkEnumeratePhysicalDevices is expected to fail (ERROR_INITIALIZATION_FAILED).
+PASS 33554432 elements, 0 wrong, 50 kernels in 355.0 ms
+32. [skipped] note: /dev/nvidia-modeset is not presented: /dev/nvidia-rs-modeset does not exist. libcuda's Vulkan path opens /dev/nvidia-modeset (stock `vulkaninfo --summary` issues 142 ioctls on it, #172); without it vkEnumeratePhysicalDevices is expected to fail (ERROR_INITIALIZATION_FAILED).
+PASS 33554432 elements, 0 wrong, 50 kernels in 371.0 ms
+/home/xbill/llama.cpp/build/bin/llama-bench
+
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 3717 MiB):
+  Device 0: NVIDIA GeForce GTX 1650 Ti with Max-Q Design, compute capability 7.5, VMM: yes, VRAM: 3717 MiB
+The following devices will have suboptimal performance due to a lack of tensor cores:
+  Device 0: NVIDIA GeForce GTX 1650 Ti with Max-Q Design
+Consider compiling with CMAKE_CUDA_ARCHITECTURES=61-virtual;80-virtual and DGGML_CUDA_FORCE_MMQ to force the use of the Pascal code for Turing.
+| model                          |       size |     params | backend    | ngl |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --: | --------------: | -------------------: |
+| gemma4 E2B Q4_0                |   2.43 GiB |     4.63 B | CUDA       |  99 |   1 |           pp512 |        360.50 ± 0.90 |
+| gemma4 E2B Q4_0                |   2.43 GiB |     4.63 B | CUDA       |  99 |   1 |           tg128 |         78.86 ± 0.03 |
+
+build: 7182ef7 (909)
+pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W], power.limit [W]
+P0, 1860 MHz, 5000 MHz, [Invalid Argument], 16.51 W, 35.00 W

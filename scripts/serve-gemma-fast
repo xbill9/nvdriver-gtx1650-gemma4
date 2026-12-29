@@ -1,0 +1,8 @@
+#!/bin/bash
+# Gemma 4 E2B QAT + MTP drafter in llama-server on nvdriver (nvidia_rs must be loaded). Port 8080.
+cd "$(dirname "$(readlink -f "$0")")" || exit 1
+M=/home/xbill/models
+exec sudo python3 src/tools/rmapi_namespace_launcher.py --gpu-node 0=/dev/nvidia-rs-rmapi-gpu0 --bdf 0=0000:01:00.0 --user "$(id -u):$(id -g)" -- \
+  /home/xbill/nvdriver-test/llama-build-mmq/bin/llama-server -m $M/gemma-4-E2B-it-qat-q4_0-exact-v2/gemma-4-E2B-it-q4_0-exact.gguf --alias gemma-4-e2b \
+  --host 127.0.0.1 --port 8080 -ngl 99 -c 32768 -fa 1 -t 6 -tb 12 --parallel 1 --jinja --reasoning off --metrics --temp 1.0 --top-k 64 --top-p 0.95 \
+  -md $M/gemma-4-E2B-it-qat-assistant/gemma-4-E2B-it-qat-assistant-q4_0-exact.gguf --spec-type draft-mtp -ngld all --spec-draft-n-max 4 --spec-draft-p-min 0.8 --backend-sampling
