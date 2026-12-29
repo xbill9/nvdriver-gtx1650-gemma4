@@ -3,6 +3,7 @@ title: "A Rust NVIDIA Driver on a GTX 1650 Ti Laptop: Same Gemma 4 Output, 4% Sl
 published: false
 description: "nvdriver, a clean-room Rust kernel driver for NVIDIA GPUs, against NVIDIA's own 620.73.04 on a 4 GB laptop GPU serving Gemma 4 E2B with llama.cpp."
 tags: gemma, nvidia, rust, llamacpp
+cover_image: https://raw.githubusercontent.com/xbill9/nvdriver-gtx1650-gemma4/main/devto-cover.d7c1b195.jpg
 ---
 
 nvdriver (`nvidia_rs.ko`) is a clean-room, open-source Linux kernel driver for NVIDIA GPUs, written in Rust. It takes the place of NVIDIA's kernel module and runs NVIDIA's own unmodified libraries on top.
@@ -10,6 +11,10 @@ nvdriver (`nvidia_rs.ko`) is a clean-room, open-source Linux kernel driver for N
 This article compares it with NVIDIA's 620.73.04 driver on a laptop with a 4 GB GTX 1650 Ti, serving Gemma 4 E2B with llama.cpp. Both drivers ran on the same Linux kernel, with the same llama.cpp binaries and the same model files.
 
 The text came out identical. Prompt reading ran at the same speed. Generation was about 4% slower on nvdriver, and the GPU drew about 5 W less while doing it.
+
+The raw logs and test scripts are here:
+
+[https://github.com/xbill9/nvdriver-gtx1650-gemma4](https://github.com/xbill9/nvdriver-gtx1650-gemma4)
 
 ---
 
@@ -150,7 +155,7 @@ The goal of this article was to test a Rust GPU driver against NVIDIA's own on a
 - ⚠️ The GPU ran at 34 W instead of 39 W, which is the likely cause.
 - ❌ NVIDIA 620.73.04 does not build on the 7.5 merge window kernel.
 
-Scope: one laptop on wall power, one request at a time, short replies. NVIDIA's driver was measured on 2026-12-22, nvdriver on 2026-12-22 and 2026-12-28, in separate boots. The NVIDIA llama-bench rows are one invocation each. NVIDIA's power and clock are a single `nvidia-smi` reading, nvdriver's are averages over 77 and 78 samples. With the starting settings (one drafted token, default build) the gap was larger, 7.6%, from runs taken in one session. The power explanation has not been tested by holding both drivers to the same wattage.
+Scope: one laptop on wall power, one request at a time, short replies. NVIDIA's driver was measured on 2026-12-22, nvdriver on 2026-12-22 and 2026-12-28, in separate boots. The server medians leave out two NVIDIA runs with a background load (99.49 and 99.57 tok/s) and three nvdriver runs with the test patch (95.54 to 96.39 tok/s). The kernel log for the 2026-12-28 nvdriver runs also shows the BIOS power request, refused the same way, with the cap still at 35 W. The NVIDIA llama-bench rows are one invocation each. NVIDIA's power and clock are a single `nvidia-smi` reading, nvdriver's are averages over 77 and 78 samples. With the starting settings (one drafted token, default build) the gap was larger, 7.6%, from runs taken in one session. The power explanation has not been tested by holding both drivers to the same wattage.
 
 The strategy for testing an independent GPU driver against NVIDIA's own was validated with an incremental step by step approach.
 
@@ -158,6 +163,7 @@ The strategy for testing an independent GPU driver against NVIDIA's own was vali
 
 #### References
 
+- [Logs and scripts for this article](https://github.com/xbill9/nvdriver-gtx1650-gemma4)
 - [nvdriver on GitHub](https://github.com/nvdriver/nvdriver)
 - [Build a Rust GPU Driver and Serve Gemma 4 on an RTX 3050, Step by Step](https://dev.to/gde/build-a-rust-gpu-driver-and-serve-gemma-4-on-an-rtx-3050-step-by-step-3nbh)
 - [llama.cpp](https://github.com/ggml-org/llama.cpp)
